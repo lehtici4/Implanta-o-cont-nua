@@ -1,0 +1,16 @@
+name: "Implantação"
+
+on:
+  workflow_dispatch:
+
+jobs:
+  implantacao:
+    runs-on: self-hosted
+    name: "Implantacao"
+
+    steps:
+        uses: actions/checkout@v4
+        name: "Deploy no kubernetes"
+        run: kubectl apply -f deployment.yaml
+        name: "listando pods"
+        run: kubectl get pods
